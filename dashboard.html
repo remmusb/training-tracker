@@ -116,7 +116,7 @@
 
   .bc { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .bc .cell { border: 1px solid var(--line2); border-radius: 8px; padding: 7px 9px; background: rgba(15,23,41,0.55); min-width: 0; }
-  .bc .cell .l { font-size: 10px; color: var(--txt3); letter-spacing: 0.5px; }
+  .bc .cell .l { font-size: 10px; color: var(--txt3); letter-spacing: 1px; }
   .bc .cell .v { font-size: 17px; font-weight: 600; margin-block-start: 2px; font-variant-numeric: tabular-nums; }
   .bc .cell .v .unit { font-size: 10px; color: var(--txt3); font-weight: 400; }
   .bc .cell .s { font-size: 10px; color: var(--green); margin-block-start: 1px; }
@@ -133,7 +133,7 @@
   .legend .li .r { margin-left: auto; color: var(--txt3); }
   .loadrow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin-block-end: 6px; }
   .lcell { border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; background: rgba(15,23,41,0.55); }
-  .lcell .l { font-size: 10px; color: var(--txt3); letter-spacing: 0.5px; }
+  .lcell .l { font-size: 10px; color: var(--txt3); }
   .lcell .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; margin-block-start: 2px; }
   .lcell .s { font-size: 10px; color: var(--txt3); }
   .gaugewrap { flex: 1; min-width: 220px; align-self: center; padding: 0 4px; }
@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-01 07:51",
-  "status": "冬训 W1 · 周二 · 复跑测试已完成 · 昨夜睡眠8.35h/75分明显回升 · 静息59（基线+4）仍高于58，今日建议降档休息、不叠加跑步",
-  "statusLevel": "warn",
+  "updatedAt": "2026-12-02 07:51",
+  "status": "冬训 W1 · 周三灵活日 · 昨夜睡眠4.75h/61分且静息63（基线+8），今日降档休息、优先恢复",
+  "statusLevel": "alert",
   "metrics": {
     "restingHR": {
-      "today": 59,
+      "today": 63,
       "baseline": 55,
-      "delta": 4
+      "delta": 8
     },
     "sleep": {
-      "score": 75,
-      "hours": 8.35
+      "score": 61,
+      "hours": 4.75
     },
-    "weekKm": 0.0,
-    "stepsAvg": 10101,
     "vo2max": {
       "value": 48,
       "date": "11-28"
-    }
+    },
+    "weekKm": 0,
+    "stepsAvg": 10228
   },
   "rhrTrend": [
-    {
-      "date": "11-22",
-      "value": 62
-    },
     {
       "date": "11-23",
       "value": 62
@@ -296,14 +292,13 @@ const SAMPLE = {
     {
       "date": "12-01",
       "value": 59
+    },
+    {
+      "date": "12-02",
+      "value": 63
     }
   ],
   "sleepTrend": [
-    {
-      "date": "11-23",
-      "score": 51,
-      "hours": 5.07
-    },
     {
       "date": "11-24",
       "score": 68,
@@ -343,6 +338,11 @@ const SAMPLE = {
       "date": "12-01",
       "score": 75,
       "hours": 8.35
+    },
+    {
+      "date": "12-02",
+      "score": 61,
+      "hours": 4.75
     }
   ],
   "weekVolume": [
@@ -356,11 +356,11 @@ const SAMPLE = {
     },
     {
       "week": "10/26",
-      "km": 0.0
+      "km": 0
     },
     {
       "week": "11/2",
-      "km": 0.0
+      "km": 0
     },
     {
       "week": "11/9",
@@ -368,7 +368,7 @@ const SAMPLE = {
     },
     {
       "week": "11/16",
-      "km": 0.0
+      "km": 0
     },
     {
       "week": "11/23",
@@ -376,7 +376,7 @@ const SAMPLE = {
     },
     {
       "week": "11/30",
-      "km": 0.0
+      "km": 0
     }
   ],
   "weekPlan": [
@@ -391,15 +391,15 @@ const SAMPLE = {
       "day": "周二",
       "title": "复跑测试（已完成）",
       "done": true,
-      "today": true,
-      "note": "跑前送髋激活8分钟 · 11-10已通过（6.0K · 均心141 ≤145）· 今晨静息59>58，建议今日降档休息，不再叠加跑步"
+      "today": false,
+      "note": "跑前送髋激活8分钟 · 11-10已通过（6.0K · 均心141 ≤145）"
     },
     {
       "day": "周三",
       "title": "灵活日 · 休息",
       "done": null,
-      "today": false,
-      "note": "本周因睡眠欠债改休息 · 有球→足球、无球→下肢力量的常规安排本周暂停，优先恢复"
+      "today": true,
+      "note": "本周因睡眠欠债改休息 · 昨夜4.75h<5h、今晨静息63>58，今日降档休息，优先恢复"
     },
     {
       "day": "周四",
@@ -433,7 +433,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 33,
+    "daysLeft": 32,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -669,11 +669,11 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
-  "coachNote": "教练：这觉补得漂亮，静息也往下走了；别急着加强度，跑前激活照做，训练后继续睡好、放松好，咱们稳稳把状态攒回来。",
+  "coachNote": "教练：昨晚没睡够，静息也偏高，今天把恢复做扎实就好；补觉、补水、放松，咱们稳稳把状态攒回来。",
   "load": {
-    "ctl": 1.14,
-    "atl": 0.53,
-    "tsb": 0.6,
+    "ctl": 1.06,
+    "atl": 0.33,
+    "tsb": 0.7,
     "tsbTrend": [
       {
         "w": "10/13",
@@ -755,7 +755,7 @@ function render(d){
     // defs: per-series gradient fill + glow filter
     let defs='';
     cfg.series.forEach((s,si)=>{
-      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
+      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
       defs+=`<filter id="f${svgId}${si}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${s.color}" flood-opacity="0.55"/></filter>`;
     });
     let out=`<defs>${defs}</defs>`;
@@ -770,7 +770,7 @@ function render(d){
     }
     (cfg.hlines||[]).forEach(h=>{
       const y=h.axis==='r'&&yR?yR(h.v):yL(h.v);
-      out+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="${h.color}" stroke-dasharray="4 3" stroke-width="1"/>`;
+      out+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="${h.color}" stroke-dasharray="4 3"/>`;
       if(h.label) out+=`<text x="${W-pr+4}" y="${y+3}" font-size="8.5" fill="${h.color}">${h.label}</text>`;
     });
     cfg.series.forEach((s,si)=>{
@@ -779,12 +779,12 @@ function render(d){
       if(s.fill){
         let seg=[];
         const flush=()=>{ if(seg.length>1){ const p=seg.map((q,j)=>(j?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
-          out+=`<path d="${p} L ${seg[seg.length-1][0].toFixed(1)} ${H-pb} L ${seg[0][0].toFixed(1)} ${H-pb} Z" fill="url(#g${svgId}${si})"/>`; } seg=[]; };
+          out+=`<path d="${p} L ${seg[seg.length-1][0]} ${H-pb} L ${seg[0][0]} ${H-pb} Z" fill="url(#g${svgId}${si})"/>`; } seg=[]; };
         pts.forEach(p=>{ if(p) seg.push(p); else flush(); }); flush();
       }
       let seg=[];
       const flushL=()=>{ if(seg.length>1){ out+=`<polyline points="${seg.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 3"':''} stroke-linejoin="round" stroke-linecap="round" filter="url(#f${svgId}${si})"/>`; } seg=[]; };
-      pts.forEach(p=>{ if(p) seg.push(p); else flushL(); }); flushL();
+      pts.forEach(p=>{ if(p) seg.push(p); else flush(); }); flushL();
       let lastIdx=-1; pts.forEach((p,i)=>{ if(p) lastIdx=i; });
       pts.forEach((p,i)=>{
         if(!p) return;
@@ -829,7 +829,7 @@ function render(d){
       a0=a1;
     });
     out+=`<text x="${cx}" y="${cy-3}" font-size="21" font-weight="600" text-anchor="middle" fill="#e2e8f0">${cfg.centerMain||''}</text>`;
-    out+=`<text x="${cx}" y="${cy+14}" font-size="9.5" text-anchor="middle" fill="#64748b">${cfg.centerSub||''}</text>`;
+    out+=`<text x="${cx}" y="${cy+14}" font-size="9" text-anchor="middle" fill="#64748b">${cfg.centerSub||''}</text>`;
     svg.innerHTML=out;
   }
 
