@@ -134,7 +134,7 @@
   .loadrow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin-block-end: 6px; }
   .lcell { border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; background: rgba(15,23,41,0.55); }
   .lcell .l { font-size: 10px; color: var(--txt3); }
-  .lcell .v { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; margin-block-start: 2px; }
+  .lcell .v { font-size: 20px; font-weight: 600; margin-block-start: 2px; font-variant-numeric: tabular-nums; }
   .lcell .s { font-size: 10px; color: var(--txt3); }
   .gaugewrap { flex: 1; min-width: 220px; align-self: center; padding: 0 4px; }
   .gauge { position: relative; height: 14px; border-radius: 7px; opacity: 0.9;
@@ -236,14 +236,14 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-04 07:50",
-  "status": "冬训 W1 · 周五上肢力量或休 · 睡眠6.97h已回升，静息60仍高于基线5，今天建议降档休息",
+  "updatedAt": "2026-12-05 07:47",
+  "status": "冬训 W1 · 周六 LSD 12K · 今晨静息67（基线+12），建议降档休息，睡眠数据待同步",
   "statusLevel": "warn",
   "metrics": {
     "restingHR": {
-      "today": 60,
+      "today": 67,
       "baseline": 55,
-      "delta": 5
+      "delta": 12
     },
     "sleep": {
       "score": 72,
@@ -254,13 +254,9 @@ const SAMPLE = {
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 11055
+    "stepsAvg": 10644
   },
   "rhrTrend": [
-    {
-      "date": "11-25",
-      "value": 58
-    },
     {
       "date": "11-26",
       "value": 58
@@ -296,14 +292,13 @@ const SAMPLE = {
     {
       "date": "12-04",
       "value": 60
+    },
+    {
+      "date": "12-05",
+      "value": 67
     }
   ],
   "sleepTrend": [
-    {
-      "date": "11-26",
-      "score": 75,
-      "hours": 6.97
-    },
     {
       "date": "11-27",
       "score": 40,
@@ -411,16 +406,16 @@ const SAMPLE = {
     {
       "day": "周五",
       "title": "上肢力量或休",
-      "done": null,
-      "today": true,
-      "note": "今晨静息60>58，建议今日降档休息 · 多补水放松，优先恢复"
+      "done": true,
+      "today": false,
+      "note": "静息60>58，已降档休息 · 无训练活动，优先恢复"
     },
     {
       "day": "周六",
       "title": "LSD 12K",
       "done": null,
-      "today": false,
-      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 若睡眠<5h或静息>58则降档休息"
+      "today": true,
+      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 今晨静息67>58，建议今日降档休息"
     },
     {
       "day": "周日",
@@ -433,7 +428,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 30,
+    "daysLeft": 29,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -670,8 +665,8 @@ const SAMPLE = {
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
   "load": {
-    "ctl": 0.94,
-    "atl": 0.15,
+    "ctl": 0.92,
+    "atl": 0.13,
     "tsb": 0.8,
     "tsbTrend": [
       {
@@ -708,7 +703,7 @@ const SAMPLE = {
       }
     ]
   },
-  "coachNote": "睡眠回血不错，但静息还偏高，别急着加量；白天多补水放松，今晚继续早点睡。"
+  "coachNote": "静息又偏高了，别焦虑，先把补水、放松和早睡做扎实；恢复稳住了，后面训练才更踏实。"
 };
 
 function render(d){
