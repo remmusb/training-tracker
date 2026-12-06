@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-06 07:53",
-  "status": "冬训 W1 · 周日足球 · 今晨数据待同步，最近静息60（基线+5）高于58，建议今日降档休息",
-  "statusLevel": "warn",
+  "updatedAt": "2026-12-07 07:49",
+  "status": "冬训 W1 · 周一休息日 · 睡眠4.19小时、静息65（基线+10），今日降档休息，优先恢复",
+  "statusLevel": "alert",
   "metrics": {
     "restingHR": {
-      "today": 60,
+      "today": 65,
       "baseline": 55,
-      "delta": 5
+      "delta": 10
     },
     "sleep": {
-      "score": 86,
-      "hours": 7.51
+      "score": 44,
+      "hours": 4.19
     },
     "vo2max": {
       "value": 48,
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 10837
+    "stepsAvg": 8925
   },
   "rhrTrend": [
-    {
-      "date": "11-27",
-      "value": 64
-    },
     {
       "date": "11-28",
       "value": 60
@@ -292,14 +288,17 @@ const SAMPLE = {
     {
       "date": "12-05",
       "value": 60
+    },
+    {
+      "date": "12-06",
+      "value": 58
+    },
+    {
+      "date": "12-07",
+      "value": 65
     }
   ],
   "sleepTrend": [
-    {
-      "date": "11-28",
-      "score": 46,
-      "hours": 4.38
-    },
     {
       "date": "11-29",
       "score": 44,
@@ -334,13 +333,19 @@ const SAMPLE = {
       "date": "12-05",
       "score": 86,
       "hours": 7.51
+    },
+    {
+      "date": "12-06",
+      "score": 63,
+      "hours": 5.27
+    },
+    {
+      "date": "12-07",
+      "score": 44,
+      "hours": 4.19
     }
   ],
   "weekVolume": [
-    {
-      "week": "10/12",
-      "km": 8.8
-    },
     {
       "week": "10/19",
       "km": 65.2
@@ -368,15 +373,19 @@ const SAMPLE = {
     {
       "week": "11/30",
       "km": 0
+    },
+    {
+      "week": "12/7",
+      "km": 0
     }
   ],
   "weekPlan": [
     {
       "day": "周一",
       "title": "完全休息",
-      "done": true,
-      "today": false,
-      "note": "休息日 · 无跑步活动，执行到位"
+      "done": null,
+      "today": true,
+      "note": "休息日 · 今晨睡眠4.19h<5h、静息65>58，建议今日降档休息，优先恢复"
     },
     {
       "day": "周二",
@@ -388,43 +397,43 @@ const SAMPLE = {
     {
       "day": "周三",
       "title": "灵活日 · 休息",
-      "done": true,
+      "done": null,
       "today": false,
-      "note": "本周因睡眠欠债改休息 · 无训练活动，已执行恢复"
+      "note": "本周因睡眠欠债改休息 · 优先恢复"
     },
     {
       "day": "周四",
       "title": "轻松跑 6K + 80m×4",
-      "done": false,
+      "done": null,
       "today": false,
-      "note": "跑前送髋激活8分钟 · 无跑步记录；静息63>58，已降档休息"
+      "note": "跑前送髋激活8分钟 · 轻松跑6K，完成后加速跑80m×4"
     },
     {
       "day": "周五",
       "title": "上肢力量或休",
-      "done": true,
+      "done": null,
       "today": false,
-      "note": "静息60>58，已降档休息 · 无训练活动，优先恢复"
+      "note": "按恢复状态选择上肢力量或休息"
     },
     {
       "day": "周六",
       "title": "LSD 12K",
-      "done": false,
+      "done": null,
       "today": false,
-      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 无跑步记录；静息60>58，已降档休息"
+      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加"
     },
     {
       "day": "周日",
       "title": "足球",
       "done": null,
-      "today": true,
-      "note": "联赛日 · 今晨心率与睡眠待同步；最近静息60>58，建议今日降档休息，若出场控制强度"
+      "today": false,
+      "note": "联赛日 · 按恢复状态控制强度"
     }
   ],
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 28,
+    "daysLeft": 27,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -464,8 +473,6 @@ const SAMPLE = {
       "hr": 151
     }
   ],
-  "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
-  "coachNote": "最近一觉恢复到7.5小时，很棒；静息仍偏高，别急着上强度，继续补水、放松、早睡。",
   "soccer": [
     {
       "date": "11-29",
@@ -661,15 +668,12 @@ const SAMPLE = {
     ],
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
+  "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
   "load": {
-    "ctl": 0.78,
-    "atl": 0.04,
+    "ctl": 0.76,
+    "atl": 0.03,
     "tsb": 0.7,
     "tsbTrend": [
-      {
-        "w": "10/13",
-        "v": -0.3
-      },
       {
         "w": "10/20",
         "v": -3.8
@@ -697,9 +701,14 @@ const SAMPLE = {
       {
         "w": "11/30",
         "v": 0.6
+      },
+      {
+        "w": "12/7",
+        "v": 0.7
       }
     ]
-  }
+  },
+  "coachNote": "昨晚只睡4.2小时，静息也升到65，今天别硬撑，补水放松、早点睡，先把恢复追回来。"
 };
 
 function render(d){
@@ -963,7 +972,7 @@ function render(d){
   if (bc.items && bc.items.length){
     bcEl.innerHTML = bc.items.map(it=>{
       const pct = it.max ? Math.min(100, Math.round(parseFloat(it.v)/it.max*100)) : 0;
-      return `<div class="cell"><div class="l">${it.l}</div><div class="v">${it.v}<span class="unit"> ${it.u||''}</span></div><div style="height:4px;border-radius:2px;background:rgba(148,163,184,0.15);margin-top:4px;"><div style="height:4px;border-radius:2px;width:${pct}%;background:linear-gradient(90deg,#22d3ee,#34d399);"></div></div><div class="s">${it.s||''}</div></div>`;
+      return `<div class="cell"><div class="l">${it.l}</div><div class="v">${it.v}<span class="unit"> ${it.u||''}</span></div><div style="height:4px;border-radius:2px;background:rgba(148,163,184,0.15);margin-top:4px;"><div style="height:4px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#34d399);width:${pct}%;"></div></div><div class="s">${it.s||''}</div></div>`;
     }).join('');
     document.getElementById('bodyNote').textContent = (bc.date||'') + ' · ' + (bc.src||'') + (bc.note ? ' — ' + bc.note : '');
   } else { bcEl.innerHTML = ''; document.getElementById('bodyNote').textContent = ''; }
