@@ -755,7 +755,7 @@ function render(d){
     // defs: per-series gradient fill + glow filter
     let defs='';
     cfg.series.forEach((s,si)=>{
-      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
+      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
       defs+=`<filter id="f${svgId}${si}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${s.color}" flood-opacity="0.55"/></filter>`;
     });
     let out=`<defs>${defs}</defs>`;
