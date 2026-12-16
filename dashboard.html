@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-16 07:53",
-  "status": "冬训 W1 · 复跑测试已完成 · 昨晚睡眠仅3.62小时、静息60（基线+5），今天降档休息",
-  "statusLevel": "alert",
+  "updatedAt": "2026-12-17 07:53",
+  "status": "冬训 W1 · 睡眠回升至6.27小时，静息59仍高于基线+3，今天建议降档休息",
+  "statusLevel": "warn",
   "metrics": {
     "restingHR": {
-      "today": 60,
+      "today": 59,
       "baseline": 55,
-      "delta": 5
+      "delta": 4
     },
     "sleep": {
-      "score": 41,
-      "hours": 3.62
+      "score": 75,
+      "hours": 6.27
     },
     "vo2max": {
       "value": 48,
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 5898
+    "stepsAvg": 5905
   },
   "rhrTrend": [
-    {
-      "date": "12-07",
-      "value": 65
-    },
     {
       "date": "12-08",
       "value": 58
@@ -295,15 +291,14 @@ const SAMPLE = {
     },
     {
       "date": "12-16",
-      "value": 60
+      "value": 66
+    },
+    {
+      "date": "12-17",
+      "value": 59
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-08",
-      "score": 78,
-      "hours": 6.98
-    },
     {
       "date": "12-09",
       "score": 60,
@@ -343,6 +338,11 @@ const SAMPLE = {
       "date": "12-16",
       "score": 41,
       "hours": 3.62
+    },
+    {
+      "date": "12-17",
+      "score": 75,
+      "hours": 6.27
     }
   ],
   "weekVolume": [
@@ -398,15 +398,15 @@ const SAMPLE = {
       "day": "周三",
       "title": "灵活日 · 休息",
       "done": true,
-      "today": true,
-      "note": "本周因睡眠欠债改休息 · 昨晚仅3.62h、静息60，今天降档休息，优先补觉"
+      "today": false,
+      "note": "本周因睡眠欠债改休息 · 已完成恢复"
     },
     {
       "day": "周四",
       "title": "轻松跑 6K + 80m×4",
       "done": null,
-      "today": false,
-      "note": "跑前送髋激活8分钟 · 轻松跑6K，完成后加速跑80m×4"
+      "today": true,
+      "note": "跑前送髋激活8分钟 · 轻松跑6K，完成后加速跑80m×4 · 今早静息59＞58，建议降档休息"
     },
     {
       "day": "周五",
@@ -433,7 +433,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 18,
+    "daysLeft": 17,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -696,11 +696,10 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
-  "coachNote": "昨晚没睡够，静息也偏高，先把觉补回来，白天多放松，咱不着急。",
   "load": {
-    "ctl": 0.69,
-    "atl": 0.02,
-    "tsb": 0.7,
+    "ctl": 0.63,
+    "atl": 0.01,
+    "tsb": 0.6,
     "tsbTrend": [
       {
         "w": "10/20",
@@ -735,7 +734,8 @@ const SAMPLE = {
         "v": 0.7
       }
     ]
-  }
+  },
+  "coachNote": "睡眠比昨天好些了，静息还偏高，今天多补水放松，训练时把强度压住，晚上早点睡。"
 };
 
 function render(d){
