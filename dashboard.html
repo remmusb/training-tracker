@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-17 07:53",
-  "status": "冬训 W1 · 睡眠回升至6.27小时，静息59仍高于基线+3，今天建议降档休息",
+  "updatedAt": "2026-12-18 07:52",
+  "status": "冬训 W1 · 睡眠回升至6.68小时，静息60仍高于基线+3，今天建议降档休息",
   "statusLevel": "warn",
   "metrics": {
     "restingHR": {
-      "today": 59,
+      "today": 60,
       "baseline": 55,
-      "delta": 4
+      "delta": 5
     },
     "sleep": {
-      "score": 75,
-      "hours": 6.27
+      "score": 76,
+      "hours": 6.68
     },
     "vo2max": {
       "value": 48,
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 5905
+    "stepsAvg": 6052
   },
   "rhrTrend": [
-    {
-      "date": "12-08",
-      "value": 58
-    },
     {
       "date": "12-09",
       "value": 57
@@ -296,14 +292,13 @@ const SAMPLE = {
     {
       "date": "12-17",
       "value": 59
+    },
+    {
+      "date": "12-18",
+      "value": 60
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-09",
-      "score": 60,
-      "hours": 6.32
-    },
     {
       "date": "12-10",
       "score": 89,
@@ -343,6 +338,11 @@ const SAMPLE = {
       "date": "12-17",
       "score": 75,
       "hours": 6.27
+    },
+    {
+      "date": "12-18",
+      "score": 76,
+      "hours": 6.68
     }
   ],
   "weekVolume": [
@@ -404,16 +404,16 @@ const SAMPLE = {
     {
       "day": "周四",
       "title": "轻松跑 6K + 80m×4",
-      "done": null,
-      "today": true,
-      "note": "跑前送髋激活8分钟 · 轻松跑6K，完成后加速跑80m×4 · 今早静息59＞58，建议降档休息"
+      "done": false,
+      "today": false,
+      "note": "跑前送髋激活8分钟 · 未跑，昨早静息59＞58，已降档休息"
     },
     {
       "day": "周五",
       "title": "上肢力量或休",
       "done": null,
-      "today": false,
-      "note": "按恢复状态选择上肢力量或休息"
+      "today": true,
+      "note": "按恢复状态选择 · 今早静息60＞58，建议降档休息"
     },
     {
       "day": "周六",
@@ -433,7 +433,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 17,
+    "daysLeft": 16,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -697,7 +697,7 @@ const SAMPLE = {
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
   "load": {
-    "ctl": 0.63,
+    "ctl": 0.62,
     "atl": 0.01,
     "tsb": 0.6,
     "tsbTrend": [
@@ -735,7 +735,7 @@ const SAMPLE = {
       }
     ]
   },
-  "coachNote": "睡眠比昨天好些了，静息还偏高，今天多补水放松，训练时把强度压住，晚上早点睡。"
+  "coachNote": "睡眠回升是好事，静息还偏高，今天多补水放松、早点睡，等身体缓过来再顺势加量。"
 };
 
 function render(d){
