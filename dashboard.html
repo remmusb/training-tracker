@@ -236,8 +236,8 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-19 07:51",
-  "status": "冬训 W1 · 睡眠6.53小时，静息60连续两天偏高，今天建议降档休息",
+  "updatedAt": "2026-12-20 07:48",
+  "status": "冬训 W1 · 今晨睡眠与静息未同步，最近静息60仍偏高，足球日注意恢复",
   "statusLevel": "warn",
   "metrics": {
     "restingHR": {
@@ -254,13 +254,9 @@ const SAMPLE = {
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 8344
+    "stepsAvg": 8824
   },
   "rhrTrend": [
-    {
-      "date": "12-10",
-      "value": 53
-    },
     {
       "date": "12-11",
       "value": 55
@@ -299,11 +295,6 @@ const SAMPLE = {
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-11",
-      "score": 79,
-      "hours": 6.85
-    },
     {
       "date": "12-12",
       "score": 80,
@@ -418,22 +409,22 @@ const SAMPLE = {
     {
       "day": "周六",
       "title": "LSD 12K",
-      "done": null,
-      "today": true,
-      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 今早静息60＞58，建议降档休息"
+      "done": false,
+      "today": false,
+      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 未跑，静息60＞58，已降档休息"
     },
     {
       "day": "周日",
       "title": "足球",
       "done": null,
-      "today": false,
-      "note": "联赛日 · 按恢复状态控制强度"
+      "today": true,
+      "note": "联赛日 · 今晨数据未同步，最近静息60＞58 · 按恢复状态控制强度"
     }
   ],
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 15,
+    "daysLeft": 14,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -697,7 +688,7 @@ const SAMPLE = {
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
   "load": {
-    "ctl": 0.61,
+    "ctl": 0.6,
     "atl": 0.01,
     "tsb": 0.6,
     "tsbTrend": [
@@ -735,7 +726,7 @@ const SAMPLE = {
       }
     ]
   },
-  "coachNote": "睡眠还算稳，静息连续两天60还是偏高，今天多补水、放松，晚上早点睡，恢复自然会跟上。"
+  "coachNote": "睡眠还算稳，静息这几天仍在60附近，今天多补水、放松，晚上早点睡。"
 };
 
 function render(d){
