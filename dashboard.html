@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-20 07:48",
-  "status": "冬训 W1 · 今晨睡眠与静息未同步，最近静息60仍偏高，足球日注意恢复",
-  "statusLevel": "warn",
+  "updatedAt": "2026-12-21 07:50",
+  "status": "冬训 W1 · 今晨静息94显著高于基线，睡眠未同步，今日休息观察",
+  "statusLevel": "alert",
   "metrics": {
     "restingHR": {
-      "today": 60,
+      "today": 94,
       "baseline": 55,
-      "delta": 5
+      "delta": 39
     },
     "sleep": {
-      "score": 74,
-      "hours": 6.53
+      "score": 49,
+      "hours": 6.2
     },
+    "weekKm": 0,
+    "stepsAvg": 7684,
     "vo2max": {
       "value": 48,
       "date": "11-28"
-    },
-    "weekKm": 0,
-    "stepsAvg": 8824
+    }
   },
   "rhrTrend": [
-    {
-      "date": "12-11",
-      "value": 55
-    },
     {
       "date": "12-12",
       "value": 55
@@ -292,14 +288,17 @@ const SAMPLE = {
     {
       "date": "12-19",
       "value": 60
+    },
+    {
+      "date": "12-20",
+      "value": 59
+    },
+    {
+      "date": "12-21",
+      "value": 94
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-12",
-      "score": 80,
-      "hours": 6.96
-    },
     {
       "date": "12-13",
       "score": 76,
@@ -334,13 +333,14 @@ const SAMPLE = {
       "date": "12-19",
       "score": 74,
       "hours": 6.53
+    },
+    {
+      "date": "12-20",
+      "score": 49,
+      "hours": 6.2
     }
   ],
   "weekVolume": [
-    {
-      "week": "10/26",
-      "km": 0
-    },
     {
       "week": "11/2",
       "km": 0
@@ -368,15 +368,19 @@ const SAMPLE = {
     {
       "week": "12/14",
       "km": 0
+    },
+    {
+      "week": "12/21",
+      "km": 0
     }
   ],
   "weekPlan": [
     {
       "day": "周一",
       "title": "完全休息",
-      "done": true,
-      "today": false,
-      "note": "休息日 · 已完成恢复"
+      "done": null,
+      "today": true,
+      "note": "休息日 · 今日静息94＞58，按降档休息 · 睡眠未同步，避免额外训练"
     },
     {
       "day": "周二",
@@ -388,43 +392,43 @@ const SAMPLE = {
     {
       "day": "周三",
       "title": "灵活日 · 休息",
-      "done": true,
+      "done": null,
       "today": false,
-      "note": "本周因睡眠欠债改休息 · 已完成恢复"
+      "note": "本周因睡眠欠债改休息"
     },
     {
       "day": "周四",
       "title": "轻松跑 6K + 80m×4",
-      "done": false,
+      "done": null,
       "today": false,
-      "note": "跑前送髋激活8分钟 · 未跑，静息59＞58，已降档休息"
+      "note": "跑前送髋激活8分钟"
     },
     {
       "day": "周五",
       "title": "上肢力量或休",
-      "done": true,
+      "done": null,
       "today": false,
-      "note": "恢复日 · 徒步6.6K，未跑步 · 静息60＞58，按降档恢复处理"
+      "note": "按恢复状态选择上肢力量或休息"
     },
     {
       "day": "周六",
       "title": "LSD 12K",
-      "done": false,
+      "done": null,
       "today": false,
-      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加 · 未跑，静息60＞58，已降档休息"
+      "note": "跑前送髋激活8分钟 · 有球改周日，不叠加"
     },
     {
       "day": "周日",
       "title": "足球",
       "done": null,
-      "today": true,
-      "note": "联赛日 · 今晨数据未同步，最近静息60＞58 · 按恢复状态控制强度"
+      "today": false,
+      "note": "联赛日 · 按恢复状态控制强度"
     }
   ],
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 14,
+    "daysLeft": 13,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -687,15 +691,12 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
+  "coachNote": "静息突然抬高，睡眠又还没同步，今天先稳住休息，补水放松，晚上早点睡。",
   "load": {
-    "ctl": 0.6,
+    "ctl": 0.59,
     "atl": 0.01,
     "tsb": 0.6,
     "tsbTrend": [
-      {
-        "w": "10/20",
-        "v": -3.8
-      },
       {
         "w": "10/27",
         "v": 0.3
@@ -723,10 +724,13 @@ const SAMPLE = {
       {
         "w": "12/7",
         "v": 0.7
+      },
+      {
+        "w": "12/21",
+        "v": 0.6
       }
     ]
-  },
-  "coachNote": "睡眠还算稳，静息这几天仍在60附近，今天多补水、放松，晚上早点睡。"
+  }
 };
 
 function render(d){
