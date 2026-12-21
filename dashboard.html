@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-21 07:50",
-  "status": "冬训 W1 · 今晨静息94显著高于基线，睡眠未同步，今日休息观察",
-  "statusLevel": "alert",
+  "updatedAt": "2026-12-22 07:50",
+  "status": "冬训 W1 · 睡眠7.68小时、静息58较昨日回落，复跑测试已完成，恢复势头向好",
+  "statusLevel": "ok",
   "metrics": {
     "restingHR": {
-      "today": 94,
+      "today": 58,
       "baseline": 55,
-      "delta": 39
+      "delta": 3
     },
     "sleep": {
-      "score": 49,
-      "hours": 6.2
+      "score": 82,
+      "hours": 7.68
     },
     "weekKm": 0,
-    "stepsAvg": 7684,
+    "stepsAvg": 8252,
     "vo2max": {
       "value": 48,
       "date": "11-28"
     }
   },
   "rhrTrend": [
-    {
-      "date": "12-12",
-      "value": 55
-    },
     {
       "date": "12-13",
       "value": 59
@@ -295,15 +291,14 @@ const SAMPLE = {
     },
     {
       "date": "12-21",
-      "value": 94
+      "value": 64
+    },
+    {
+      "date": "12-22",
+      "value": 58
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-13",
-      "score": 76,
-      "hours": 5.82
-    },
     {
       "date": "12-14",
       "score": 44,
@@ -338,6 +333,11 @@ const SAMPLE = {
       "date": "12-20",
       "score": 49,
       "hours": 6.2
+    },
+    {
+      "date": "12-22",
+      "score": 82,
+      "hours": 7.68
     }
   ],
   "weekVolume": [
@@ -378,15 +378,15 @@ const SAMPLE = {
     {
       "day": "周一",
       "title": "完全休息",
-      "done": null,
-      "today": true,
-      "note": "休息日 · 今日静息94＞58，按降档休息 · 睡眠未同步，避免额外训练"
+      "done": true,
+      "today": false,
+      "note": "休息日 · 昨日静息64＞58，已按降档休息"
     },
     {
       "day": "周二",
       "title": "复跑测试（已完成）",
       "done": true,
-      "today": false,
+      "today": true,
       "note": "跑前送髋激活8分钟 · 11-10已通过（6.0K · 均心141 ≤145）"
     },
     {
@@ -428,7 +428,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 13,
+    "daysLeft": 12,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -700,9 +700,9 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
-  "coachNote": "静息突然抬高，睡眠又还没同步，今天先稳住休息，补水放松，晚上早点睡。",
+  "coachNote": "昨晚睡得不错，静息也回到58，恢复在往好的方向走；今天保持轻松，补水放松，别急着加量。",
   "load": {
-    "ctl": 0.59,
+    "ctl": 0.56,
     "atl": 0.01,
     "tsb": 0.6,
     "tsbTrend": [
