@@ -236,31 +236,27 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-23 07:52",
-  "status": "冬训 W1 · 睡眠5.78小时、静息60高于基线，灵活日继续休息恢复",
+  "updatedAt": "2026-12-24 07:50",
+  "status": "冬训 W1 · 睡眠回升至6.87小时，静息62仍高于基线，今天建议降档休息",
   "statusLevel": "warn",
   "metrics": {
     "restingHR": {
-      "today": 60,
+      "today": 62,
       "baseline": 55,
-      "delta": 5
+      "delta": 7
     },
     "sleep": {
-      "score": 67,
-      "hours": 5.78
+      "score": 79,
+      "hours": 6.87
     },
-    "weekKm": 0,
-    "stepsAvg": 8940,
     "vo2max": {
       "value": 48,
       "date": "11-28"
-    }
+    },
+    "weekKm": 0,
+    "stepsAvg": 9047
   },
   "rhrTrend": [
-    {
-      "date": "12-14",
-      "value": 58
-    },
     {
       "date": "12-15",
       "value": 57
@@ -296,14 +292,13 @@ const SAMPLE = {
     {
       "date": "12-23",
       "value": 60
+    },
+    {
+      "date": "12-24",
+      "value": 62
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-15",
-      "score": 87,
-      "hours": 7.25
-    },
     {
       "date": "12-16",
       "score": 41,
@@ -338,6 +333,11 @@ const SAMPLE = {
       "date": "12-23",
       "score": 67,
       "hours": 5.78
+    },
+    {
+      "date": "12-24",
+      "score": 79,
+      "hours": 6.87
     }
   ],
   "weekVolume": [
@@ -392,16 +392,16 @@ const SAMPLE = {
     {
       "day": "周三",
       "title": "灵活日 · 休息",
-      "done": null,
-      "today": true,
-      "note": "本周因睡眠欠债改休息 · 静息60＞58，建议当天降档休息"
+      "done": true,
+      "today": false,
+      "note": "本周因睡眠欠债改休息 · 已完成"
     },
     {
       "day": "周四",
-      "title": "轻松跑 6K + 80m×4",
+      "title": "轻松跑 6K + 加速跑80m×4",
       "done": null,
-      "today": false,
-      "note": "跑前送髋激活8分钟"
+      "today": true,
+      "note": "跑前送髋激活8分钟 · 静息62＞58，建议今天降档休息"
     },
     {
       "day": "周五",
@@ -428,7 +428,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 11,
+    "daysLeft": 10,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -700,9 +700,8 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
-  "coachNote": "静息又有点抬头，昨晚也睡得不算够，今天别硬撑，补水放松，尽量早点睡。",
   "load": {
-    "ctl": 0.55,
+    "ctl": 0.5,
     "atl": 0.01,
     "tsb": 0.5,
     "tsbTrend": [
@@ -739,7 +738,8 @@ const SAMPLE = {
         "v": 0.6
       }
     ]
-  }
+  },
+  "coachNote": "睡眠有回升，静息却连着两天抬头，今天多补水放松，晚上早点睡，把恢复攒回来。"
 };
 
 function render(d){
@@ -786,7 +786,7 @@ function render(d){
     // defs: per-series gradient fill + glow filter
     let defs='';
     cfg.series.forEach((s,si)=>{
-      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
+      if(s.fill) defs+=`<linearGradient id="g${svgId}${si}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${s.color}" stop-opacity="0.38"/><stop offset="100%" stop-color="${s.color}" stop-opacity="0.02"/></linearGradient>`;
       defs+=`<filter id="f${svgId}${si}" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="${s.color}" flood-opacity="0.55"/></filter>`;
     });
     let out=`<defs>${defs}</defs>`;
