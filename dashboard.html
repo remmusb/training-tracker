@@ -236,14 +236,14 @@
 
 <script>
 const SAMPLE = {
-  "updatedAt": "2026-12-24 07:50",
-  "status": "冬训 W1 · 睡眠回升至6.87小时，静息62仍高于基线，今天建议降档休息",
+  "updatedAt": "2026-12-25 07:53",
+  "status": "冬训 W1 · 静息65连续三天上行，昨晚睡眠尚未同步，今天建议降档休息",
   "statusLevel": "warn",
   "metrics": {
     "restingHR": {
-      "today": 62,
+      "today": 65,
       "baseline": 55,
-      "delta": 7
+      "delta": 10
     },
     "sleep": {
       "score": 79,
@@ -254,13 +254,9 @@ const SAMPLE = {
       "date": "11-28"
     },
     "weekKm": 0,
-    "stepsAvg": 9047
+    "stepsAvg": 8819
   },
   "rhrTrend": [
-    {
-      "date": "12-15",
-      "value": 57
-    },
     {
       "date": "12-16",
       "value": 66
@@ -296,14 +292,13 @@ const SAMPLE = {
     {
       "date": "12-24",
       "value": 62
+    },
+    {
+      "date": "12-25",
+      "value": 65
     }
   ],
   "sleepTrend": [
-    {
-      "date": "12-16",
-      "score": 41,
-      "hours": 3.62
-    },
     {
       "date": "12-17",
       "score": 75,
@@ -399,16 +394,16 @@ const SAMPLE = {
     {
       "day": "周四",
       "title": "轻松跑 6K + 加速跑80m×4",
-      "done": null,
-      "today": true,
-      "note": "跑前送髋激活8分钟 · 静息62＞58，建议今天降档休息"
+      "done": false,
+      "today": false,
+      "note": "跑前送髋激活8分钟 · 无跑步记录，按取消处理；昨日静息62＞58"
     },
     {
       "day": "周五",
       "title": "上肢力量或休",
       "done": null,
-      "today": false,
-      "note": "按恢复状态选择上肢力量或休息"
+      "today": true,
+      "note": "按恢复状态选择上肢力量或休息 · 静息65＞58，建议今天降档休息"
     },
     {
       "day": "周六",
@@ -428,7 +423,7 @@ const SAMPLE = {
   "nextRace": {
     "name": "PoweRun 半马（欢乐跑）",
     "date": "2027-01-03",
-    "daysLeft": 10,
+    "daysLeft": 9,
     "note": "不追成绩 · 当21K LSD用 · 起跑05:45 · 12/6深圳马(待抽签)如中签作超级LSD"
   },
   "recentRuns": [
@@ -700,8 +695,9 @@ const SAMPLE = {
     "note": "短板：肌肉量 44.7kg（建议 45.1）· 腿部肌肉指数仅同龄人平均线 → 冬训下肢力量课重点观察，春季复测对比"
   },
   "coachAvatar": "https://remmusb.github.io/training-tracker/coach.jpg",
+  "coachNote": "静息心率连着三天抬头，今天把放松和补水做细，晚上早点睡，先把恢复攒回来。",
   "load": {
-    "ctl": 0.5,
+    "ctl": 0.49,
     "atl": 0.01,
     "tsb": 0.5,
     "tsbTrend": [
@@ -738,8 +734,7 @@ const SAMPLE = {
         "v": 0.6
       }
     ]
-  },
-  "coachNote": "睡眠有回升，静息却连着两天抬头，今天多补水放松，晚上早点睡，把恢复攒回来。"
+  }
 };
 
 function render(d){
